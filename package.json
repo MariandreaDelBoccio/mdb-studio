@@ -1,0 +1,36 @@
+{
+  "name": "mdb-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "cp dist/index.html dist/404.html && gh-pages -d dist",
+    "postbuild:pages": "cp dist/index.html dist/404.html"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "@react-three/postprocessing": "^3.2.0",
+    "@react-three/rapier": "^2.2.0",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.26",
+    "opentype.js": "^2.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@types/opentype.js": "^1.3.10",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "gh-pages": "^6.3.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.4"
+  }
+}
