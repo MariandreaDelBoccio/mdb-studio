@@ -140,9 +140,8 @@ const en = {
   contact: {
     title: "Let’s make something lasting.",
     text: "New shops, hotels, and brand sites. Tell me what you’re building.",
-    email: "hello@mdb.studio",
+    email: "maridelboccio@gmail.com",
     cta: "Write to me",
-    note: "Portfolio demos — replace with your real inbox when you go live.",
   },
   footer: {
     rights: "All rights reserved.",
@@ -298,9 +297,8 @@ const es: typeof en = {
   contact: {
     title: "Hagamos algo que dure.",
     text: "Tiendas nuevas, hoteles y sitios de marca. Cuéntame qué estás construyendo.",
-    email: "hello@mdb.studio",
+    email: "maridelboccio@gmail.com",
     cta: "Escríbeme",
-    note: "Demos de portfolio — cambia esto por tu correo real cuando publiques.",
   },
   footer: {
     rights: "Todos los derechos reservados.",
