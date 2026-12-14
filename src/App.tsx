@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { Chapters } from "./components/Chapters";
-import { Playground } from "./components/Playground";
+import { Hero } from "./components/Hero";
 import { WorkStage } from "./components/WorkStage";
-import { VoidStage } from "./components/void/VoidStage";
+import { WorkParticles } from "./components/WorkParticles";
+
+// the old WebGL gallery stays reachable for comparison: ?work=galeria
+const oldWork = typeof location !== "undefined" && new URLSearchParams(location.search).get("work") === "galeria";
 import { scrollToId, useHdrTone, useLenis, useReducedMotion } from "./hooks";
 import { useI18n } from "./i18n";
 
-const navIds = ["work", "play", "proof", "services", "about", "contact"] as const;
+const navIds = ["work", "services", "about", "contact"] as const;
 
 export function App() {
   const { t, lang, setLang } = useI18n();
@@ -82,9 +85,8 @@ export function App() {
       </div>
 
       <main>
-        <VoidStage />
-        <WorkStage />
-        <Playground />
+        <Hero />
+        {oldWork ? <WorkStage /> : <WorkParticles />}
         <Chapters />
       </main>
 

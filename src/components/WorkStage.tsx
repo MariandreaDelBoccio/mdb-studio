@@ -1,7 +1,7 @@
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
-import { projects, type ProjectId } from "../data";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { lab, projects, type ProjectId } from "../data";
 import { useI18n } from "../i18n";
-import { useReducedMotion } from "../hooks";
+import { hasWebGL, scrollToY, useReducedMotion } from "../hooks";
 
 function useReveal() {
   const root = useRef<HTMLElement | null>(null);
@@ -112,24 +112,125 @@ function ProjectTile({
   );
 }
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Scroll-driven WebGL showcase: each project is poured over the last in vermilion glaze. */
+function Gallery({ onFail }: { onFail: () => void }) {
+  const { t } = useI18n();
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [idx, setIdx] = useState(0);
+  const n = projects.length;
+
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    (async () => {
+      try {
+        const { startGallery } = await import("../work/gallery");
+        if (cancelled || !canvas.current || !track.current || !stage.current) return;
+        stop = startGallery(canvas.current, track.current, stage.current, {
+          items: projects.map((p) => ({ id: p.id, image: p.image, href: p.href })),
+          wide: () => window.matchMedia("(min-width: 821px)").matches,
+          onIndex: setIdx,
+        });
+      } catch {
+        onFail();
+      }
+    })();
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [onFail]);
+
+  const jump = (k: number) => {
+    const el = track.current;
+    if (!el) return;
+    const span = el.offsetHeight - window.innerHeight;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    // land on the hold of project k, not mid-pour
+    scrollToY(top + (span * k) / Math.max(1, n - 1));
+  };
+
+  return (
+    <div className="gallery" ref={track} style={{ height: `${n * 100}svh` }} data-surface="dark">
+      <div className="gallery-stage" ref={stage}>
+        <canvas ref={canvas} className="gallery-canvas" aria-hidden="true" />
+        <div className="gallery-head">
+          <h2>{t.work.title}</h2>
+          <p className="gallery-count" aria-hidden="true">
+            {pad(idx + 1)} / {pad(n)}
+          </p>
+        </div>
+        <ol className="gallery-info">
+          {projects.map((p, k) => {
+            const copy = t.projects[p.id as ProjectId];
+            return (
+              <li key={p.id} className={k === idx ? "is-on" : ""}>
+                <p className="gi-cat">
+                  {p.number} · {copy.category}
+                </p>
+                <h3>{p.name}</h3>
+                <p className="gi-blurb">{copy.blurb}</p>
+                <a
+                  className="gi-link"
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${t.work.open}: ${p.name}`}
+                  onFocus={() => k !== idx && jump(k)}
+                >
+                  {t.work.open} ↗
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="gallery-dots">
+          {projects.map((p, k) => (
+            <button
+              key={p.id}
+              type="button"
+              className={k === idx ? "is-on" : ""}
+              aria-label={p.name}
+              aria-current={k === idx}
+              tabIndex={-1}
+              onClick={() => jump(k)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function WorkStage() {
   const { t } = useI18n();
   const reduced = useReducedMotion();
   const root = useReveal();
+  const [gl, setGl] = useState(() => hasWebGL());
+  const showGallery = gl && !reduced;
 
   useEffect(() => {
-    projects.forEach((p) => {
+    [...projects, lab].forEach((p) => {
       const img = new Image();
       img.src = p.image;
     });
   }, []);
 
   return (
-    <section id="work" className="work" data-surface="light" ref={root}>
+    <section id="work" className="work-wrap" ref={root}>
+      {showGallery && <Gallery onFail={() => setGl(false)} />}
+      <div className="work" data-surface="light">
+      {!showGallery && (
       <header className="work-head" data-reveal="rise">
         <h2>{t.work.title}</h2>
       </header>
+      )}
 
+      {!showGallery && (
       <div className="feat-grid">
         {projects.map((project, i) => {
           const copy = t.projects[project.id as ProjectId];
@@ -147,6 +248,26 @@ export function WorkStage() {
             />
           );
         })}
+      </div>
+      )}
+
+      <div className="lab" data-reveal="rise">
+        <div className="lab-text">
+          <p className="lab-kicker">{t.work.lab.kicker}</p>
+          <h3>{t.work.lab.title}</h3>
+          <p>{t.work.lab.text}</p>
+        </div>
+        <ProjectTile
+          href={lab.href}
+          name={lab.name}
+          number={lab.number}
+          category={t.projects.aether.category}
+          image={lab.image}
+          openLabel={t.work.open}
+          reduced={reduced}
+          delay={0}
+        />
+      </div>
       </div>
     </section>
   );

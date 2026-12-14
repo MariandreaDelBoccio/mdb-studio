@@ -15,6 +15,8 @@ function useMedia(query: string) {
 
 export const useReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)");
 export const useIsMobile = () => useMedia("(max-width: 720px)");
+/** Narrow or touch-only screens: no hover to drive the particle list. */
+export const useNoHoverOrNarrow = () => useMedia("(max-width: 900px), (hover: none)");
 
 let lenisSingleton: Lenis | null = null;
 
@@ -36,6 +38,11 @@ export function useLenis(enabled: boolean) {
       lenisSingleton = null;
     };
   }, [enabled]);
+}
+
+export function scrollToY(y: number) {
+  if (lenisSingleton) lenisSingleton.scrollTo(y, { duration: 1.2 });
+  else window.scrollTo({ top: y, behavior: "smooth" });
 }
 
 export function scrollToId(id: string) {
@@ -70,7 +77,8 @@ export function useHdrTone() {
       for (const el of nodes) {
         const r = el.getBoundingClientRect();
         const area = Math.max(0, Math.min(band, r.bottom) - Math.max(0, r.top));
-        if (area > bestArea) {
+        // ties go to the later (nested) surface
+        if (area >= bestArea && area > 0) {
           bestArea = area;
           tone = el.dataset.surface === "light" ? "light" : "dark";
         }

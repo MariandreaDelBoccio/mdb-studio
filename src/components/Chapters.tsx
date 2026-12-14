@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 
 function useReveal() {
@@ -24,6 +24,77 @@ function useReveal() {
       root.classList.remove("reveal-ready");
     };
   }, []);
+}
+
+function ContactForm() {
+  const { t } = useI18n();
+  const f = t.contact.form;
+  const [error, setError] = useState(false);
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    const name = String(d.get("name") ?? "").trim();
+    const email = String(d.get("email") ?? "").trim();
+    if (!name || !email) {
+      setError(true);
+      return;
+    }
+    setError(false);
+    const body = [
+      f.hello,
+      "",
+      `${f.name}: ${name}`,
+      `${f.email}: ${email}`,
+      `${f.when.label} ${d.get("when")}`,
+      `${f.budget.label}: ${d.get("budget")}`,
+      "",
+      `${f.about}`,
+      String(d.get("about") ?? "").trim(),
+    ].join("\n");
+    window.location.href = `mailto:${t.contact.email}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  return (
+    <form className="cform" onSubmit={onSubmit} noValidate>
+      <label>
+        <span>{f.name}</span>
+        <input name="name" autoComplete="name" required />
+      </label>
+      <label>
+        <span>{f.email}</span>
+        <input name="email" type="email" autoComplete="email" required />
+      </label>
+      <label className="wide">
+        <span>{f.about}</span>
+        <textarea name="about" rows={4} placeholder={f.aboutPh} />
+      </label>
+      <label>
+        <span>{f.when.label}</span>
+        <select name="when">
+          {f.when.items.map((i) => (
+            <option key={i}>{i}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span>{f.budget.label}</span>
+        <select name="budget">
+          {f.budget.items.map((i) => (
+            <option key={i}>{i}</option>
+          ))}
+        </select>
+      </label>
+      <div className="wide cform-end">
+        <button className="btn blush" type="submit">
+          {f.send}
+        </button>
+        <p role="status" className={error ? "cform-err" : ""}>
+          {error ? f.required : f.note}
+        </p>
+      </div>
+    </form>
+  );
 }
 
 const HL = ["blush", "lilac", "sage"] as const; // mapped to burgundy / stone accents in CSS
@@ -72,10 +143,43 @@ export function Chapters() {
         </ol>
       </section>
 
+      <section className="process" id="process" data-surface="light">
+        <div className="process-head">
+          <h2 data-reveal="rise">{t.process.title}</h2>
+          <p className="lead" data-reveal="rise">
+            {t.process.lead}
+          </p>
+        </div>
+        <ol className="process-steps">
+          {t.process.steps.map((st, i) => (
+            <li key={st.name} data-reveal="hair">
+              <span className="process-num">0{i + 1}</span>
+              <h3>{st.name}</h3>
+              <p>{st.text}</p>
+            </li>
+          ))}
+        </ol>
+        <dl className="process-facts" data-reveal="rise">
+          <div>
+            <dt>{t.process.timing.label}</dt>
+            <dd>{t.process.timing.value}</dd>
+          </div>
+          <div>
+            <dt>{t.process.price.label}</dt>
+            <dd>{t.process.price.value}</dd>
+          </div>
+        </dl>
+      </section>
+
       <section className="about" id="about" data-surface="dark">
         <h2 data-reveal="rise">{t.about.title}</h2>
         <div className="about-side">
           <p>{t.about.text}</p>
+          <ul className="about-points">
+            {t.about.points.map((pt) => (
+              <li key={pt}>{pt}</li>
+            ))}
+          </ul>
           <p className="script" lang="en">
             {t.about.script}
           </p>
@@ -85,10 +189,10 @@ export function Chapters() {
       <section className="contact" id="contact" data-surface="dark">
         <h2 data-reveal="rise">{t.contact.title}</h2>
         <p className="lead">{t.contact.text}</p>
-        <a className="btn blush" href={`mailto:${t.contact.email}`}>
-          {t.contact.cta}
-        </a>
-        <p className="contact-mail">{t.contact.email}</p>
+        <ContactForm />
+        <p className="contact-mail">
+          {t.contact.cta}: <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+        </p>
       </section>
     </>
   );
