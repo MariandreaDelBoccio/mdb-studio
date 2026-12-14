@@ -35,3 +35,9 @@ export const lab: Project = {
   image: shot("aether"),
   stack: "R3F · GLSL",
 };
+
+/**
+ * Free 30-minute call (Cal.com, Calendly…). Empty = the booking button stays
+ * hidden and the contact form is the only way in, so it never shows a dead link.
+ */
+export const BOOKING_URL = "https://cal.com/mariandrea/30min";

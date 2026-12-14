@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { lab, projects, type ProjectId } from "../data";
+import { BOOKING_URL, lab, projects, type ProjectId } from "../data";
 import { scrollToId, useReducedMotion } from "../hooks";
 import { useI18n } from "../i18n";
 
@@ -39,6 +39,8 @@ export function SpiralHero() {
 
   // the full stop becomes the spiral's centre
   const tagline = t.hero.tagline.replace(/\.$/, "");
+  // the line breaks after the comma, never leaving a short word hanging
+  const [first, ...rest] = tagline.split(", ");
 
   return (
     <section className="hero shero" id="top" data-surface="light" ref={host}>
@@ -81,14 +83,28 @@ export function SpiralHero() {
       <div className="hero-copy">
         <p className="hero-kicker">{t.hero.kicker}</p>
         <h1>
-          {tagline}
+          {rest.length ? (
+            <>
+              {first},<br />
+              {rest.join(", ")}
+            </>
+          ) : (
+            tagline
+          )}
           <span className="hero-dot">.</span>
         </h1>
         <p className="hero-sub">{t.hero.sub}</p>
         <div className="hero-cta">
-          <a className="btn blush" href="#contact" onClick={go("contact")}>
-            {t.hero.cta2}
-          </a>
+          {/* straight to the free call when there is a calendar; the form otherwise */}
+          {BOOKING_URL ? (
+            <a className="btn blush" href={BOOKING_URL} target="_blank" rel="noreferrer">
+              {t.hero.cta2}
+            </a>
+          ) : (
+            <a className="btn blush" href="#contact" onClick={go("contact")}>
+              {t.hero.cta2}
+            </a>
+          )}
           <a className="hero-link" href="#work" onClick={go("work")}>
             {t.hero.cta} <span aria-hidden="true">→</span>
           </a>
@@ -96,7 +112,7 @@ export function SpiralHero() {
         <p className="hero-hint">{t.hero.spiralHint}</p>
       </div>
 
-      {/* a quiet sign that the hero is built, not bought: the live figure */}
+      {/* a quiet sign that the hero is drawn, kept faint so it never competes with the copy */}
       <p className="spiral-fig" aria-hidden="true">
         <span>FIG. 01</span>
         <span>
@@ -106,7 +122,6 @@ export function SpiralHero() {
           θ <b className="spiral-theta">0</b>°
         </span>
       </p>
-      <p className="spiral-made">{t.hero.made}</p>
     </section>
   );
 }

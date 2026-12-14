@@ -70,7 +70,7 @@ function place(turn: number, k: number, gap: number, rStart: number, aspects: nu
   const left = slots.filter((s) => s.x < mid).length;
   const balance = 1 - Math.abs(left * 2 - slots.length) / Math.max(1, slots.length);
   // all the work first, then a balanced page, then bigger pieces
-  return { slots, rects, score: slots.length * 10 + balance * 2 + k * 2 };
+  return { slots, rects, balance, score: slots.length * 10 + balance * 2 + k * 2 };
 }
 
 export function startSpiral(host: HTMLElement, opts: SpiralOpts) {
@@ -133,7 +133,7 @@ export function startSpiral(host: HTMLElement, opts: SpiralOpts) {
         if (el.tagName !== "H1") reading.push(b);
       }
     }
-    for (const el of Array.from(host.querySelectorAll<HTMLElement>(".spiral-fig, .spiral-made"))) {
+    for (const el of Array.from(host.querySelectorAll<HTMLElement>(".spiral-fig"))) {
       const cr = el.getBoundingClientRect();
       if (cr.width) boxes.push({ l: cr.left - hr.left - ox - pad, r: cr.right - hr.left - ox + pad, t: cr.top - hr.top - oy - pad, b: cr.bottom - hr.top - oy + pad });
     }
@@ -163,13 +163,17 @@ export function startSpiral(host: HTMLElement, opts: SpiralOpts) {
       const aspects = use.map((i) => cards[i].aspect);
       const zs = use.map((i) => cards[i].z);
       let best = null as (ReturnType<typeof place> & { turn: number }) | null;
-      // from the last turn inwards, only as far as needed to fit the work
-      for (const frac of [1, 0.85, 0.7, 0.5, 0]) {
-        for (let k = small ? 0.6 : 0.66; k >= 0.22; k -= 0.04) {
-          for (const gap of small ? [0.9, 0.5, 0.2] : [1.2, 0.9, 0.6]) {
-            for (const t of TURNS) {
-              const p = place(t, k, gap, lastTurn * frac, aspects, zs, boxes, view, rMax, small, persp);
-              if (!best || p.score > best.score + 0.01) best = { ...p, turn: t };
+      // on the last turn first (starting at it or a little further out, so a
+      // wide headline still leaves room on both sides), then inwards only as
+      // far as needed to fit the work
+      for (const fracs of [[1, 1.15, 1.3, 0.85], [0.7], [0.5], [0]]) {
+        for (const frac of fracs) {
+          for (let k = small ? 0.6 : 0.66; k >= 0.22; k -= 0.04) {
+            for (const gap of small ? [0.9, 0.5, 0.2] : [1.2, 0.9, 0.6]) {
+              for (const t of TURNS) {
+                const p = place(t, k, gap, lastTurn * frac, aspects, zs, boxes, view, rMax, small, persp);
+                if (!best || p.score > best.score + 0.01) best = { ...p, turn: t };
+              }
             }
           }
         }
@@ -180,10 +184,12 @@ export function startSpiral(host: HTMLElement, opts: SpiralOpts) {
     // every project if they fit; if not, the lab piece steps aside before the client work does
     let use = cards.map((_, i) => i);
     let best = search(use);
-    if (best.slots.length < use.length) {
+    // it also steps aside when all five only fit lopsided, on one side of the words
+    if (best.slots.length < use.length || best.balance < 0.5) {
       const core = use.filter((i) => !cards[i].optional);
       const alt = search(core);
-      if (alt.slots.length === core.length || alt.slots.length >= best.slots.length) {
+      const fits = alt.slots.length === core.length;
+      if (best.slots.length < use.length ? fits || alt.slots.length >= best.slots.length : fits && alt.balance > best.balance) {
         use = core;
         best = alt;
       }

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 
 function useMedia(query: string) {
-  const [matches, setMatches] = useState(false);
+  // read it on the first render: starting at false mounted the desktop-only
+  // particles on phones for one frame, which downloaded all of Three.js
+  const [matches, setMatches] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
   useEffect(() => {
     const mq = window.matchMedia(query);
     const sync = () => setMatches(mq.matches);

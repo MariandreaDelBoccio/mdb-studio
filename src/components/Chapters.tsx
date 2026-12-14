@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { BOOKING_URL } from "../data";
 import { useI18n } from "../i18n";
 
 function useReveal() {
@@ -164,11 +165,22 @@ export function Chapters() {
             <dt>{t.process.timing.label}</dt>
             <dd>{t.process.timing.value}</dd>
           </div>
-          <div>
-            <dt>{t.process.price.label}</dt>
-            <dd>{t.process.price.value}</dd>
-          </div>
         </dl>
+        <div className="process-prices" data-reveal="rise">
+          <h3>{t.process.prices.label}</h3>
+          <ul>
+            {t.process.prices.tiers.map((tier) => (
+              <li key={tier.name}>
+                <p className="tier-name">{tier.name}</p>
+                <p className="tier-price">
+                  <span>{t.process.prices.from}</span> {tier.price}
+                </p>
+                <p className="tier-text">{tier.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="process-note">{t.process.prices.note}</p>
+        </div>
       </section>
 
       <section className="about" id="about" data-surface="dark">
@@ -189,6 +201,14 @@ export function Chapters() {
       <section className="contact" id="contact" data-surface="dark">
         <h2 data-reveal="rise">{t.contact.title}</h2>
         <p className="lead">{t.contact.text}</p>
+        {BOOKING_URL && (
+          <div className="contact-book">
+            <a className="btn blush" href={BOOKING_URL} target="_blank" rel="noreferrer">
+              {t.contact.book} ↗
+            </a>
+            <p>{t.contact.or}</p>
+          </div>
+        )}
         <ContactForm />
         <p className="contact-mail">
           {t.contact.cta}: <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>

@@ -10,6 +10,7 @@ import {
 export type Lang = "en" | "es";
 
 const en = {
+  meta: { title: "AUREA — Custom web design and development · Barcelona" },
   nav: {
     work: "Work",
     proof: "Cases",
@@ -22,18 +23,18 @@ const en = {
   langLabel: "Language",
   hero: {
     kicker: "Independent designer & developer · Barcelona",
-    tagline: "Websites people remember.",
-    sub: "I design and build custom websites for founders who don’t want a site like everyone else’s.",
+    tagline: "Your product, front and centre.",
+    sub: "I design and build custom websites where what you sell can be seen, touched and understood.",
     cta: "See the work",
     cta2: "Let’s talk",
     hint: "Push the pieces. Click for a shockwave.",
-    spiralHint: "Every piece on the spiral is a real project. Open one.",
+    spiralHint: "Each piece is a studio project, built and working. Open one.",
     cardsLabel: "Projects",
-    made: "Drawn live in code · TypeScript, SVG, CSS 3D",
   },
 
   work: {
     title: "Every project, its own world.",
+    lead: "Studio projects. Nobody commissioned them: I designed and built each one end to end, to show what a website can do when it is built around its product.",
     open: "Enter",
     hint: "Hover a name. Click to open it.",
     visit: "Visit the site",
@@ -102,7 +103,7 @@ const en = {
   },
   process: {
     title: "How we work together.",
-    lead: "I’m opening my calendar to my first studio projects. If you have a brand and an idea, let’s talk.",
+    lead: "A short, clear process, with a fixed quote before anything starts.",
     steps: [
       { name: "We talk", text: "A free 30-minute call about your brand, your customers and what the site has to do." },
       { name: "I send a proposal", text: "Scope, timeline and a fixed quote. No surprises along the way." },
@@ -110,14 +111,23 @@ const en = {
       { name: "Launch and handover", text: "I put it live, teach you to manage it and stay around for questions." },
     ],
     timing: { label: "Typical timeline", value: "3 to 6 weeks, depending on scope" },
-    price: { label: "Price", value: "Every project is different. The quote is closed after the first call, with no commitment." },
+    prices: {
+      label: "Guide prices",
+      from: "from",
+      tiers: [
+        { name: "Brand website", price: "€1,500", text: "A custom site to present your brand, designed and built from scratch." },
+        { name: "With booking or shop", price: "€3,000", text: "Bookings, menu or catalogue, and payments, designed for your customers." },
+        { name: "Custom 3D experience", price: "€5,000", text: "An interactive piece built around your product, like the ones above." },
+      ],
+      note: "Prices include VAT. The final price is fixed after the first call, with no commitment.",
+    },
   },
   about: {
     title: "One person. Design and code. Your brand.",
     text: "AUREA is Mariandrea Del Boccio. Based in Barcelona, working worldwide. I design and build websites for brands that want to be remembered.",
     points: [
       "You talk to the person who designs and builds your site. No middle layers.",
-      "Every site is made for your brand. It doesn’t come from a theme or an AI prompt.",
+      "Every site is made for your brand. It doesn’t come from a template.",
       "Designed for the phone first, then for everything else.",
     ],
     script: "Quiet digital spaces.",
@@ -127,13 +137,15 @@ const en = {
     text: "New shops, hotels, and brand sites. Tell me what you’re building.",
     email: "maridelboccio@gmail.com",
     cta: "Write to me",
+    book: "Book a free 30-min call",
+    or: "Or tell me about it here:",
     form: {
       name: "Your name",
       email: "Your email",
       about: "What are you building?",
       aboutPh: "A shop, a restaurant, a brand site… tell me what you have in mind.",
       when: { label: "When do you need it?", items: ["As soon as possible", "In 1–2 months", "No rush"] },
-      budget: { label: "Budget (optional)", items: ["Not sure yet", "Under €1,500", "€1,500–4,000", "Over €4,000"] },
+      budget: { label: "Budget (optional)", items: ["Not sure yet", "€1,500–3,000", "€3,000–5,000", "Over €5,000"] },
       send: "Prepare my email",
       note: "This opens your email app with everything filled in. Nothing is sent until you press send.",
       subject: "A new website",
@@ -170,6 +182,7 @@ const en = {
 };
 
 const es: typeof en = {
+  meta: { title: "AUREA — Diseño y desarrollo web a medida · Barcelona" },
   nav: {
     work: "Trabajo",
     proof: "Casos",
@@ -182,17 +195,17 @@ const es: typeof en = {
   langLabel: "Idioma",
   hero: {
     kicker: "Diseñadora y desarrolladora web · Barcelona",
-    tagline: "Webs que se recuerdan.",
-    sub: "Diseño y programo webs a medida para emprendedores que no quieren una web como cualquier otra.",
+    tagline: "Tu producto, en primer plano.",
+    sub: "Diseño y programo webs a medida donde lo que vendes se ve, se toca y se entiende.",
     cta: "Ver el trabajo",
     cta2: "Hablemos",
     hint: "Empuja las piezas. Haz clic y salen volando.",
-    spiralHint: "Cada pieza de la espiral es un proyecto real. Abre una.",
+    spiralHint: "Cada pieza es un proyecto de estudio, funcionando. Abre una.",
     cardsLabel: "Proyectos",
-    made: "Trazada en vivo con código · TypeScript, SVG, CSS 3D",
   },
   work: {
     title: "Cada proyecto, un mundo.",
+    lead: "Proyectos de estudio. Nadie me los encargó: los diseñé y programé de principio a fin para enseñar lo que puede hacer una web cuando gira alrededor de su producto.",
     open: "Entrar",
     hint: "Pasa por un nombre. Haz clic para abrirlo.",
     visit: "Visitar la web",
@@ -261,7 +274,7 @@ const es: typeof en = {
   },
   process: {
     title: "Cómo trabajamos juntos.",
-    lead: "Estoy abriendo mi agenda a los primeros proyectos del estudio. Si tienes una marca y una idea, hablemos.",
+    lead: "Un proceso corto y claro, con un presupuesto cerrado antes de empezar.",
     steps: [
       { name: "Hablamos", text: "Una llamada gratuita de 30 minutos sobre tu marca, tus clientes y lo que tiene que lograr la web." },
       { name: "Te envío una propuesta", text: "Alcance, plazos y un presupuesto cerrado. Sin sorpresas por el camino." },
@@ -269,14 +282,23 @@ const es: typeof en = {
       { name: "Lanzamiento y entrega", text: "La pongo en marcha, te enseño a gestionarla y sigo disponible para dudas." },
     ],
     timing: { label: "Plazo habitual", value: "De 3 a 6 semanas, según el alcance" },
-    price: { label: "Precio", value: "Cada proyecto es distinto. El presupuesto se cierra tras la primera llamada, sin compromiso." },
+    prices: {
+      label: "Precios orientativos",
+      from: "desde",
+      tiers: [
+        { name: "Web de marca", price: "1.500 €", text: "Una web a medida para presentar tu marca, diseñada y programada desde cero." },
+        { name: "Con reservas o tienda", price: "3.000 €", text: "Reservas, carta o catálogo y pagos, pensados para tus clientes." },
+        { name: "Experiencia 3D a medida", price: "5.000 €", text: "Una pieza interactiva alrededor de tu producto, como las de arriba." },
+      ],
+      note: "Precios con IVA incluido. El precio final se cierra tras la primera llamada, sin compromiso.",
+    },
   },
   about: {
     title: "Una persona. Diseño y código. Tu marca.",
     text: "AUREA es Mariandrea Del Boccio. Desde Barcelona, para cualquier sitio. Diseño y construyo webs para marcas que quieren que se las recuerde.",
     points: [
       "Hablas con la persona que diseña y construye tu web. Sin intermediarios.",
-      "Cada web se hace para tu marca. No sale de una plantilla ni de una IA.",
+      "Cada web se hace para tu marca. No sale de una plantilla.",
       "Pensada primero para el móvil y después para todo lo demás.",
     ],
     script: "Espacios digitales serenos.",
@@ -286,13 +308,15 @@ const es: typeof en = {
     text: "Tiendas nuevas, hoteles y sitios de marca. Cuéntame qué estás construyendo.",
     email: "maridelboccio@gmail.com",
     cta: "Escríbeme",
+    book: "Reserva una llamada gratis de 30 min",
+    or: "O cuéntamelo aquí:",
     form: {
       name: "Tu nombre",
       email: "Tu correo",
       about: "¿Qué estás construyendo?",
       aboutPh: "Una tienda, un restaurante, una web de marca… cuéntame qué tienes en mente.",
       when: { label: "¿Para cuándo lo necesitas?", items: ["Lo antes posible", "En 1–2 meses", "Sin prisa"] },
-      budget: { label: "Presupuesto (opcional)", items: ["Aún no lo sé", "Menos de 1.500 €", "1.500–4.000 €", "Más de 4.000 €"] },
+      budget: { label: "Presupuesto (opcional)", items: ["Aún no lo sé", "1.500–3.000 €", "3.000–5.000 €", "Más de 5.000 €"] },
       send: "Preparar mi correo",
       note: "Se abre tu programa de correo con todo rellenado. No se envía nada hasta que pulses enviar.",
       subject: "Una web nueva",
@@ -340,9 +364,13 @@ const I18nContext = createContext<I18nValue | null>(null);
 
 function readLang(): Lang {
   if (typeof window === "undefined") return "es";
+  // a shared link can ask for a language: ?lang=en
+  const asked = new URLSearchParams(window.location.search).get("lang");
+  if (asked === "en" || asked === "es") return asked;
   const saved = window.localStorage.getItem("aurea-lang");
   if (saved === "en" || saved === "es") return saved;
-  return navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+  // the studio works from Barcelona: Spanish first, English one click away
+  return "es";
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -355,6 +383,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = dicts[lang].meta.title;
   }, [lang]);
 
   const value = useMemo(() => ({ lang, t: dicts[lang], setLang }), [lang]);

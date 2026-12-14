@@ -104,7 +104,7 @@ function Particles() {
                 <span className="pw-name">{it.name}</span>
                 <span className="pw-meta">
                   {im.isLab ? `${t.work.labTag} · ` : ""}
-                  {im.category} · {it.stack}
+                  {im.category}
                 </span>
               </button>
             </li>
@@ -194,7 +194,10 @@ export function WorkParticles() {
         <span>01 / {t.nav.work}</span>
         <span>[ φ / {pad(ITEMS.length)} ]</span>
       </div>
-      <h2 className="pw-title">{t.work.title}</h2>
+      <div className="pw-head">
+        <h2 className="pw-title">{t.work.title}</h2>
+        <p className="pw-lead">{t.work.lead}</p>
+      </div>
       {particles ? <Particles /> : <GoldCards />}
     </section>
   );
